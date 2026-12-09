@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17130f">
+  <title>RAMA — Coffee & Dessert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <a class="logo" href="#home">RAMA<span>.</span></a>
+    <nav class="navigation">
+      <a href="#home">Главная</a>
+      <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="cart-button" id="openCart">
+      Корзина <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">КОФЕ · ДЕСЕРТЫ · АТМОСФЕРА</span>
+        <h1>Тепло в каждой<br><em>чашке.</em></h1>
+        <p>Место, где аромат свежего кофе встречается с уютом и маленькими радостями.</p>
+        <a class="primary-button" href="#menu">Открыть меню <span>↗</span></a>
+        <div class="hero-note">С любовью приготовлено в RAMA</div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=90" alt="Свежесваренный кофе">
+        <div class="image-caption">
+          <span>01 / 04</span>
+          <strong>Твой ежедневный кофейный ритуал.</strong>
+        </div>
+      </div>
+      <div class="hero-decoration">R</div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">НАШЕ МЕНЮ</span>
+          <h2>Выбери своё <em>настроение</em></h2>
+        </div>
+        <p>От насыщенного эспрессо до нежных десертов — каждый найдёт что-то своё.</p>
+      </div>
+
+      <div class="menu-tools">
+        <div class="categories" id="categories">
+          <button class="category active" data-category="all">Всё меню</button>
+          <button class="category" data-category="coffee">Кофе</button>
+          <button class="category" data-category="cold">Холодные</button>
+          <button class="category" data-category="bubble">Бабл-ти</button>
+          <button class="category" data-category="tea">Чай</button>
+          <button class="category" data-category="dessert">Десерты</button>
+        </div>
+        <input id="searchInput" class="search" type="search" placeholder="Поиск в меню..." aria-label="Поиск в меню">
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-message" id="emptyMessage" hidden>Ничего не найдено. Попробуйте другой запрос.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85" alt="Уютная кофейня">
+      </div>
+      <div class="about-content">
+        <span class="eyebrow">НЕМНОГО О НАС</span>
+        <h2>Больше, чем просто <em>кофе.</em></h2>
+        <p>RAMA — это атмосфера спокойствия, аромат свежих зёрен, любимые десерты и моменты, которые хочется растянуть подольше.</p>
+        <p>Мы верим, что хороший день может начаться с одной чашки кофе.</p>
+        <a href="#menu" class="text-link">Попробовать наше меню ↗</a>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <span class="eyebrow">НЕ СПЕШИ. НАСЛАЖДАЙСЯ МОМЕНТОМ.</span>
+      <h2>Хорошие моменты<br>начинаются с <em>RAMA.</em></h2>
+    </section>
+
+    <section class="contacts-section" id="contacts">
+      <div>
+        <span class="eyebrow">ЖДЁМ ТЕБЯ В ГОСТИ</span>
+        <h2>Будем рады<br><em>тебя видеть.</em></h2>
+      </div>
+      <div class="contact-details">
+        <p>Загляни к нам на чашечку кофе и любимый десерт.</p>
+        <p><strong>Адрес</strong><br>ул. Ахмата-Хаджи Кадырова, 44</p>
+        <p><strong>Время работы</strong><br>Ежедневно · 09:00–21:00</p>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="text-link">Instagram ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#home">RAMA<span>.</span></a>
+    <p>© 2026 RAMA Coffee. Сделано с любовью.</p>
+    <a href="#home">Наверх ↑</a>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+      <div class="cart-heading">
+        <div>
+          <span class="eyebrow">ТВОЙ ЗАКАЗ</span>
+          <h2>Корзина</h2>
+        </div>
+        <button class="close-cart" id="closeCart" aria-label="Закрыть корзину">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-bottom">
+        <div class="cart-total">
+          <span>Итого</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <button class="checkout-button" id="checkoutButton">Оформить заказ</button>
+        <p class="cart-hint">Оформление заказа пока демонстрационное.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</body>
+</html>
